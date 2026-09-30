@@ -287,7 +287,7 @@ var TORN_THEMES = {
   /* Red on black: black page and panels, and every line, strip and letter a
      shade of red, from deep crimson to pale rose. Money green and loss red
      are semantic and stay as they are. */
-  'soviet-red': tornThemeMake('Soviet Red', 'dark', {
+  'deep-red': tornThemeMake('Deep Red', 'dark', {
     bg: '#000000', bg2: '#050000', surface: '#0a0101', surfaceAlt: '#140202',
     header: '#000000', headerText: '#ff5a4d',
     titlebar: '#3d0606', titleText: '#ffb3ab',
@@ -349,7 +349,7 @@ var TORN_THEMES = {
 var TORN_THEME_ORDER = [
   'midnight', 'obsidian', 'nord', 'dracula', 'tokyo-night', 'catppuccin-mocha',
   'rose-pine', 'gruvbox', 'monokai', 'solarized-dark', 'synthwave', 'cyberpunk',
-  'matrix', 'forest', 'ocean', 'crimson', 'coffee', 'plum', 'soviet', 'soviet-red',
+  'matrix', 'forest', 'ocean', 'crimson', 'coffee', 'plum', 'soviet', 'deep-red',
   'steel', 'slate', 'paper', 'catppuccin-latte', 'solarized-light', 'mint'
 ];
 
