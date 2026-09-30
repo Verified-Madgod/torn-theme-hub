@@ -760,6 +760,15 @@ html[data-thm]:not(#thm1):not(#thm2)[data-thm-chat="on"] #chatRoot :is(div, sect
   color: var(--thm-text) !important;
   border-color: var(--thm-border) !important;
 }
+/* ...except the chat app's own wrappers. #chatRoot > div is fixed, full width
+   along the bottom, and it and its first child are transparent in Torn; painting
+   them drew a full-width bar behind the chat buttons (Board report). [class]
+   brings these level with the rule above, and being later they win. */
+html[data-thm]:not(#thm1):not(#thm2)[data-thm-chat="on"] #chatRoot > div[class],
+html[data-thm]:not(#thm1):not(#thm2)[data-thm-chat="on"] #chatRoot > div[class] > div[class] {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
 html[data-thm]:not(#thm1):not(#thm2)[data-thm-chat="on"] #chatRoot svg {
   background: transparent !important;
   box-shadow: none !important;
