@@ -5,7 +5,7 @@
 import json, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r'T:\Orchestrata\projects\torn-theme-hub'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "store", "logos-all.png")
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from add_logo import clear_corners, NAME_RE
