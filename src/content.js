@@ -61,7 +61,7 @@
      and a whole-attribute rewrite after we ran would wipe every theme colour. */
   var STYLE_ID = 'thm-vars';
   var ATTRS = ['data-thm', 'data-thm-scheme', 'data-thm-backdrop', 'data-thm-chat',
-               'data-thm-dim', 'data-thm-status'];
+               'data-thm-dim', 'data-thm-status', 'data-thm-logo'];
   var current = null;            // { attrs: {...}, css: '...' } while a theme is on
 
   function varsElement(create) {
@@ -127,6 +127,8 @@
     var sat = Math.max(0, Math.min(40, Number(state.dimImages) || 0));
     var extra = {};
     if (sat) extra['img-filter'] = 'saturate(' + (100 - sat) + '%) brightness(' + (100 - sat / 3).toFixed(1) + '%)';
+    var logo = typeof TORN_THEME_LOGOS !== 'undefined' && TORN_THEME_LOGOS[state.theme];
+    if (logo) extra['logo'] = 'url("' + logo + '")';
 
     current = {
       css: tornThemeCss(state.theme, extra),
@@ -136,7 +138,8 @@
         'data-thm-backdrop': state.hideBackdrop ? 'hidden' : 'shown',
         'data-thm-chat': state.themeChat ? 'on' : 'off',
         'data-thm-dim': sat ? 'on' : 'off',
-        'data-thm-status': state.themeStatus ? 'theme' : 'keep'
+        'data-thm-status': state.themeStatus ? 'theme' : 'keep',
+        'data-thm-logo': logo ? 'on' : 'off'
       }
     };
     write();

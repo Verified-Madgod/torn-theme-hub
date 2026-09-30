@@ -110,6 +110,19 @@ html[data-thm]:not(#thm1):not(#thm2) .top_header_button:hover svg path {
   fill: var(--thm-link-hover) !important;
 }
 
+/* A theme with its own logo (logos.js -> --thm-logo) replaces Torn's.
+   Torn picks its logo per mode, layout and screen width with (0,3,x)
+   selectors and media queries; this out-ranks all of them. The image has the
+   desktop box's shape (172x77), so `contain` fills it and letterboxes the
+   narrower tablet / mobile boxes. */
+html[data-thm]:not(#thm1):not(#thm2)[data-thm-logo="on"] #tcLogo,
+html[data-thm]:not(#thm1):not(#thm2)[data-thm-logo="on"] .header div.logo {
+  background-image: var(--thm-logo) !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 50% !important;
+}
+
 /* search box + its dropdown */
 html[data-thm]:not(#thm1):not(#thm2) [class*="searchWrapper___"],
 html[data-thm]:not(#thm1):not(#thm2) [class*="searchInput___"],
