@@ -1,6 +1,6 @@
 # Theme Hub for Torn
 
-25 colour themes for torn.com, switchable from the toolbar popup. Pure CSS
+26 colour themes for torn.com, switchable from the toolbar popup. Pure CSS
 restyling of the page you are already looking at.
 
 ---

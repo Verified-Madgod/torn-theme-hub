@@ -284,6 +284,19 @@ var TORN_THEMES = {
     border: '#5c1b14', scrollThumb: '#b3160f'
   }),
 
+  /* Red on black: black page and panels, and every line, strip and letter a
+     shade of red, from deep crimson to pale rose. Money green and loss red
+     are semantic and stay as they are. */
+  'soviet-red': tornThemeMake('Soviet Red', 'dark', {
+    bg: '#000000', bg2: '#050000', surface: '#0a0101', surfaceAlt: '#140202',
+    header: '#000000', headerText: '#ff5a4d',
+    titlebar: '#3d0606', titleText: '#ffb3ab',
+    text: '#f4bdb7', dim: '#cf8a83', heading: '#ff7a6e',
+    link: '#ff8f85', linkHover: '#ffbcb5',
+    accent: '#b01818', accentText: '#ffe8e5',
+    border: '#5a0c0c', scrollThumb: '#8a1212'
+  }),
+
   /* ---------------------------- light ---------------------------- */
 
   /* Mid-grey rather than white panels, with steel-blue accents (forum
@@ -336,7 +349,7 @@ var TORN_THEMES = {
 var TORN_THEME_ORDER = [
   'midnight', 'obsidian', 'nord', 'dracula', 'tokyo-night', 'catppuccin-mocha',
   'rose-pine', 'gruvbox', 'monokai', 'solarized-dark', 'synthwave', 'cyberpunk',
-  'matrix', 'forest', 'ocean', 'crimson', 'coffee', 'plum', 'soviet',
+  'matrix', 'forest', 'ocean', 'crimson', 'coffee', 'plum', 'soviet', 'soviet-red',
   'steel', 'slate', 'paper', 'catppuccin-latte', 'solarized-light', 'mint'
 ];
 

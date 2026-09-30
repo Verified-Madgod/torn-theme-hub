@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Theme Hub for Torn",
   "version": "1.5.0",
-  "description": "25 colour themes for torn.com. Pick one from the toolbar and it applies instantly, no reload.",
+  "description": "26 colour themes for torn.com. Pick one from the toolbar and it applies instantly, no reload.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
