@@ -38,8 +38,21 @@ html[data-thm]:not(#thm1):not(#thm2) body,
 html[data-thm]:not(#thm1):not(#thm2) .content,
 html[data-thm]:not(#thm1):not(#thm2) .content-wrapper,
 html[data-thm]:not(#thm1):not(#thm2) #mainContainer {
-  background-color: var(--thm-bg) !important;
   color: var(--thm-text) !important;
+}
+
+/* STATUS SCREENS. In jail, in hospital and abroad Torn re-tints the page
+   background, header and title strips, and those tints tell you your state.
+   With "Also theme jail / hospital / travel screens" off (data-thm-status=
+   "keep", the default) every rule that paints one of those carries this
+   prefix, which stops matching while <body> is in one of those states.
+   Before 1.5.0 these rules painted over the tints either way, so the toggle
+   did nothing. torn-vars.css gates Torn's matching variables the same way. */
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) body,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .content,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .content-wrapper,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) #mainContainer {
+  background-color: var(--thm-bg) !important;
 }
 
 html[data-thm]:not(#thm1):not(#thm2) ::selection {
@@ -61,14 +74,22 @@ html[data-thm]:not(#thm1):not(#thm2)[data-thm-dim="on"] img {
 
 /* ============================ header ============================ */
 
-html[data-thm]:not(#thm1):not(#thm2) #topHeaderBanner,
-html[data-thm]:not(#thm1):not(#thm2) .header-wrapper-top,
-html[data-thm]:not(#thm1):not(#thm2) .header-wrapper-bottom {
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) #topHeaderBanner,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .header-wrapper-top,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .header-wrapper-bottom {
   background: var(--thm-header) !important;
   border-color: var(--thm-border) !important;
 }
-html[data-thm]:not(#thm1):not(#thm2) .header-wrapper-bottom {
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .header-wrapper-bottom {
   border-top: 1px solid var(--thm-border) !important;
+}
+/* torn-rules.css (generated) re-colours Torn's dark jail header on its own;
+   in "keep" mode put Torn's two colours back. */
+html[data-thm]:not(#thm1):not(#thm2)[data-thm-status="keep"] body.d.dark-mode[data-layout="jail"] .header .header-wrapper-top {
+  background: linear-gradient(180deg, #575748 0%, #131304 100%) !important;
+}
+html[data-thm]:not(#thm1):not(#thm2)[data-thm-status="keep"] body.d.dark-mode[data-layout="jail"] .header .header-wrapper-bottom {
+  background: #242415 !important;
 }
 
 html[data-thm]:not(#thm1):not(#thm2) .header .menu-item-link a,
@@ -235,9 +256,9 @@ html[data-thm]:not(#thm1):not(#thm2) #sidebar [class*="tickList___"] li {
 
 /* ============================ panels ============================ */
 
-html[data-thm]:not(#thm1):not(#thm2) .content-title,
-html[data-thm]:not(#thm1):not(#thm2) .content-title h4,
-html[data-thm]:not(#thm1):not(#thm2) .content-title h5 {
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .content-title,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .content-title h4,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .content-title h5 {
   color: var(--thm-heading) !important;
 }
 html[data-thm]:not(#thm1):not(#thm2) .page-head-delimiter,
@@ -250,12 +271,12 @@ html[data-thm]:not(#thm1):not(#thm2) hr {
   border-color: var(--thm-border) !important;
 }
 
-html[data-thm]:not(#thm1):not(#thm2) .title-black,
-html[data-thm]:not(#thm1):not(#thm2) .title-black.top-round,
-html[data-thm]:not(#thm1):not(#thm2) .breadcrumbs,
-html[data-thm]:not(#thm1):not(#thm2) .breadcrumbs-dark,
-html[data-thm]:not(#thm1):not(#thm2) .title-green,
-html[data-thm]:not(#thm1):not(#thm2) .title-gray {
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .title-black,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .title-black.top-round,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .breadcrumbs,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .breadcrumbs-dark,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .title-green,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .title-gray {
   background: var(--thm-titlebar) !important;
   color: var(--thm-titlebar-text) !important;
   border-color: var(--thm-border) !important;
@@ -264,14 +285,14 @@ html[data-thm]:not(#thm1):not(#thm2) .title-gray {
 }
 /* On light themes the title strip sits very close to the panel beneath it, so
    give it a little extra definition. */
-html[data-thm]:not(#thm1):not(#thm2)[data-thm-scheme="light"] .title-black,
-html[data-thm]:not(#thm1):not(#thm2)[data-thm-scheme="light"] .breadcrumbs {
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"])))[data-thm-scheme="light"] .title-black,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"])))[data-thm-scheme="light"] .breadcrumbs {
   box-shadow: inset 0 -1px 0 var(--thm-border), 0 1px 2px var(--thm-shadow) !important;
 }
-html[data-thm]:not(#thm1):not(#thm2) .title-black a,
-html[data-thm]:not(#thm1):not(#thm2) .breadcrumbs .name,
-html[data-thm]:not(#thm1):not(#thm2) .breadcrumbs .touch-name,
-html[data-thm]:not(#thm1):not(#thm2) .breadcrumbs .subscribe-name {
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .title-black a,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .breadcrumbs .name,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .breadcrumbs .touch-name,
+html[data-thm]:not(#thm1):not(#thm2):not([data-thm-status="keep"]:has(> body:is([data-layout="jail"], [data-layout="hospital"], [data-abroad="true"]))) .breadcrumbs .subscribe-name {
   color: var(--thm-titlebar-text) !important;
 }
 
@@ -531,12 +552,12 @@ html[data-thm]:not(#thm1):not(#thm2) .torn-tabs > li.ui-tabs-active {
 /* Semantic colour classes (.t-red / .t-green / .t-orange, money) are excluded
    rather than "reverted": `color: revert` in an author sheet discards Torn's
    own colour too and falls back to the browser default. */
-html[data-thm]:not(#thm1):not(#thm2) a:not(.t-red, .t-green, .t-orange, [class*="money-"]),
+html[data-thm]:not(#thm1):not(#thm2) a:not(.t-red, .t-green, .t-orange, [class*="money-"]):where(:not([data-thm-chat="off"] #chatRoot *)),
 html[data-thm]:not(#thm1):not(#thm2) .t-blue,
 html[data-thm]:not(#thm1):not(#thm2) a.t-blue {
   color: var(--thm-link) !important;
 }
-html[data-thm]:not(#thm1):not(#thm2) a:not(.t-red, .t-green, .t-orange, [class*="money-"]):hover,
+html[data-thm]:not(#thm1):not(#thm2) a:not(.t-red, .t-green, .t-orange, [class*="money-"]):where(:not([data-thm-chat="off"] #chatRoot *)):hover,
 html[data-thm]:not(#thm1):not(#thm2) .t-blue:hover {
   color: var(--thm-link-hover) !important;
 }
@@ -547,8 +568,8 @@ html[data-thm]:not(#thm1):not(#thm2) .t-gray-6,
 html[data-thm]:not(#thm1):not(#thm2) .t-gray-9 {
   color: var(--thm-text-dim) !important;
 }
-html[data-thm]:not(#thm1):not(#thm2) h1, html[data-thm]:not(#thm1):not(#thm2) h2, html[data-thm]:not(#thm1):not(#thm2) h3,
-html[data-thm]:not(#thm1):not(#thm2) h4, html[data-thm]:not(#thm1):not(#thm2) h5, html[data-thm]:not(#thm1):not(#thm2) h6 {
+html[data-thm]:not(#thm1):not(#thm2) h1:where(:not([data-thm-chat="off"] #chatRoot *)), html[data-thm]:not(#thm1):not(#thm2) h2:where(:not([data-thm-chat="off"] #chatRoot *)), html[data-thm]:not(#thm1):not(#thm2) h3:where(:not([data-thm-chat="off"] #chatRoot *)),
+html[data-thm]:not(#thm1):not(#thm2) h4:where(:not([data-thm-chat="off"] #chatRoot *)), html[data-thm]:not(#thm1):not(#thm2) h5:where(:not([data-thm-chat="off"] #chatRoot *)), html[data-thm]:not(#thm1):not(#thm2) h6:where(:not([data-thm-chat="off"] #chatRoot *)) {
   color: var(--thm-heading) !important;
 }
 
@@ -572,12 +593,12 @@ html[data-thm]:not(#thm1):not(#thm2) [class*="resetBtn___"] {
   border: 1px solid var(--thm-border) !important;
 }
 
-html[data-thm]:not(#thm1):not(#thm2) input[type="text"],
-html[data-thm]:not(#thm1):not(#thm2) input[type="number"],
-html[data-thm]:not(#thm1):not(#thm2) input[type="search"],
-html[data-thm]:not(#thm1):not(#thm2) input[type="password"],
-html[data-thm]:not(#thm1):not(#thm2) textarea,
-html[data-thm]:not(#thm1):not(#thm2) select,
+html[data-thm]:not(#thm1):not(#thm2) input[type="text"]:where(:not([data-thm-chat="off"] #chatRoot *)),
+html[data-thm]:not(#thm1):not(#thm2) input[type="number"]:where(:not([data-thm-chat="off"] #chatRoot *)),
+html[data-thm]:not(#thm1):not(#thm2) input[type="search"]:where(:not([data-thm-chat="off"] #chatRoot *)),
+html[data-thm]:not(#thm1):not(#thm2) input[type="password"]:where(:not([data-thm-chat="off"] #chatRoot *)),
+html[data-thm]:not(#thm1):not(#thm2) textarea:where(:not([data-thm-chat="off"] #chatRoot *)),
+html[data-thm]:not(#thm1):not(#thm2) select:where(:not([data-thm-chat="off"] #chatRoot *)),
 html[data-thm]:not(#thm1):not(#thm2) .input-wrapper,
 html[data-thm]:not(#thm1):not(#thm2) .input-wrap input,
 html[data-thm]:not(#thm1):not(#thm2) .input-wrap textarea {
@@ -585,10 +606,10 @@ html[data-thm]:not(#thm1):not(#thm2) .input-wrap textarea {
   color: var(--thm-text) !important;
   border: 1px solid var(--thm-border) !important;
 }
-html[data-thm]:not(#thm1):not(#thm2) input::placeholder,
-html[data-thm]:not(#thm1):not(#thm2) textarea::placeholder { color: var(--thm-text-dim) !important; }
-html[data-thm]:not(#thm1):not(#thm2) input:focus,
-html[data-thm]:not(#thm1):not(#thm2) textarea:focus {
+html[data-thm]:not(#thm1):not(#thm2) input:where(:not([data-thm-chat="off"] #chatRoot *))::placeholder,
+html[data-thm]:not(#thm1):not(#thm2) textarea:where(:not([data-thm-chat="off"] #chatRoot *))::placeholder { color: var(--thm-text-dim) !important; }
+html[data-thm]:not(#thm1):not(#thm2) input:where(:not([data-thm-chat="off"] #chatRoot *)):focus,
+html[data-thm]:not(#thm1):not(#thm2) textarea:where(:not([data-thm-chat="off"] #chatRoot *)):focus {
   outline: none !important;
   border-color: var(--thm-accent) !important;
 }

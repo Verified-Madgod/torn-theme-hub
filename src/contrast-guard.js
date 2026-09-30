@@ -119,6 +119,8 @@ var TornContrastGuard = (function () {
   function check(el, cache) {
     if (SKIP[el.tagName] || el.namespaceURI !== 'http://www.w3.org/1999/xhtml') return;
     if (!hasOwnText(el) || !el.getClientRects().length) return;
+    // "Theme the chat panel" off means chat is Torn's, colours and all
+    if (document.documentElement.getAttribute('data-thm-chat') === 'off' && el.closest('#chatRoot')) return;
 
     if (el.hasAttribute(MARK)) {
       // our colour was replaced by the page itself: count it, and after a few

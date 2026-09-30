@@ -359,6 +359,7 @@
   };
 </script>
 <script src="../src/themes.js"></script>
+<script src="../src/contrast-guard.js"></script>
 <script src="../src/content.js"></script>
 <script src="audit.js"></script>
 <script>
@@ -376,12 +377,18 @@
     if (q.get('theme')) sel.value = q.get('theme');
     if (q.get('dark') === '1') dm.checked = true;
     if (q.get('off') === '1') off.checked = true;
+    // ?layout=jail|hospital|abroad puts <body> in that Torn state;
+    // ?status=theme and ?chat=0 set those two popup toggles
+    var layout = q.get('layout');
+    if (layout === 'abroad') body.setAttribute('data-abroad', 'true');
+    else if (layout) body.setAttribute('data-layout', layout);
 
     // settings change -> fire the same storage.onChanged event the popup causes
     function paint() {
       body.classList.toggle('dark-mode', dm.checked);
       window.__thmState = { enabled: !off.checked, theme: sel.value, hideBackdrop: true,
-                            themeChat: true, dimImages: 0, themeStatus: false };
+                            themeChat: q.get('chat') !== '0', dimImages: 0,
+                            themeStatus: q.get('status') === 'theme', fixContrast: q.get('guard') !== '0' };
       window.__thmListeners.forEach(function (f) {
         f({ tornThemeHub: { newValue: window.__thmState } }, 'local');
       });
