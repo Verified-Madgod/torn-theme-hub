@@ -28,7 +28,8 @@ var TORN_THEME_TOKENS = [
   'shadow',
   'scroll-thumb',
   'positive',      // money / gains - a green that is readable on this theme
-  'negative'       // losses / money owed - a readable red
+  'negative',      // losses / money owed - a readable red
+  'warning'        // cautions (TornTools' orange) - a readable amber
 ];
 
 /* ---- contrast-safe semantic colours ------------------------------------
@@ -67,6 +68,64 @@ function tornThemeReadable(hue, sat, dark, backgrounds, min) {
   }
   return dark ? '#9be7a0' : '#1f6b2a';   // unreachable for sane palettes
 }
+function tornThemeRgbHex(rgb) {
+  return '#' + rgb.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+}
+function tornThemeRgbHsl(rgb) {
+  var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, s = 0;
+  if (max !== min) {
+    var d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s * 100, l * 100];
+}
+
+/* Return `hex`, or the nearest colour of the same hue and saturation that
+   reaches `min` contrast against every background. It moves lightness away
+   from the backgrounds first and tries the other way only if that fails, so a
+   palette that already passes is returned untouched. Also used at runtime by
+   contrast-guard.js. */
+function tornThemeEnsure(hex, backgrounds, min) {
+  var rgb = tornThemeHexRgb(hex);
+  var bgs = backgrounds.map(tornThemeHexRgb);
+  var passes = function (c) { return bgs.every(function (b) { return tornThemeContrast(c, b) >= min; }); };
+  if (passes(rgb)) return hex;
+  var hsl = tornThemeRgbHsl(rgb);
+  var bgLum = bgs.reduce(function (s, b) { return s + tornThemeLum(b); }, 0) / bgs.length;
+  var first = bgLum < 0.18 ? 1 : -1;
+  for (var pass = 0; pass < 2; pass++) {
+    var step = pass ? -first : first;
+    for (var l = hsl[2]; l >= 0 && l <= 100; l += step) {
+      var c = tornThemeHsl(hsl[0], hsl[1], l);
+      if (passes(c)) return tornThemeRgbHex(c);
+    }
+  }
+  var black = [0, 0, 0], white = [255, 255, 255];
+  var worst = function (c) { return Math.min.apply(null, bgs.map(function (b) { return tornThemeContrast(c, b); })); };
+  return worst(black) > worst(white) ? '#000000' : '#ffffff';
+}
+
+/* Every text token must be readable on every surface it is drawn on (WCAG AA,
+   4.5:1). A hand-picked palette can miss by a hair - Midnight's dim text was
+   4.4:1 - so the builder nudges any token that falls short instead of trusting
+   the numbers above. */
+var TORN_THEME_MIN_CONTRAST = 4.5;
+function tornThemeEnforce(v) {
+  var min = TORN_THEME_MIN_CONTRAST;
+  var panels = [v.bg, v.sidebar, v.surface, v['surface-alt']];
+  ['text', 'text-dim', 'heading', 'link', 'link-hover'].forEach(function (k) {
+    v[k] = tornThemeEnsure(v[k], panels, min);
+  });
+  v['titlebar-text'] = tornThemeEnsure(v['titlebar-text'], [v.titlebar], min);
+  v['header-text'] = tornThemeEnsure(v['header-text'], [v.header], min);
+  // move the button colour, not its lettering: black text on a blue button
+  // reads as a mistake, a slightly deeper blue does not
+  v.accent = tornThemeEnsure(v.accent, [v['accent-text']], min);
+  return v;
+}
 
 /* Expand a short palette into the full token set, filling sensible defaults. */
 function tornThemeMake(name, scheme, p) {
@@ -75,7 +134,7 @@ function tornThemeMake(name, scheme, p) {
   return {
     name: name,
     scheme: scheme,
-    vars: {
+    vars: tornThemeEnforce({
       'bg':            p.bg,
       'header':        p.header || p.bg2,
       'header-text':   p.headerText || p.text,
@@ -95,8 +154,9 @@ function tornThemeMake(name, scheme, p) {
       'shadow':        p.shadow || (dark ? 'rgba(0,0,0,.55)' : 'rgba(30,35,45,.16)'),
       'scroll-thumb':  p.scrollThumb || p.accent,
       'positive':      p.positive || tornThemeReadable(125, 60, dark, semanticBgs, 4.5),
-      'negative':      p.negative || tornThemeReadable(4, 75, dark, semanticBgs, 4.5)
-    }
+      'negative':      p.negative || tornThemeReadable(4, 75, dark, semanticBgs, 4.5),
+      'warning':       p.warning || tornThemeReadable(38, 90, dark, semanticBgs, 4.5)
+    })
   };
 }
 
@@ -212,7 +272,29 @@ var TORN_THEMES = {
     link: '#c08cf0', accent: '#8e44c9', border: '#3b2a4c'
   }),
 
+  /* Constructivist poster: banner-red title strips with gold lettering over
+     oxblood, cream text like aged newsprint. */
+  soviet: tornThemeMake('Soviet', 'dark', {
+    bg: '#1a0605', bg2: '#240908', surface: '#2b0c0a', surfaceAlt: '#3a110e',
+    header: '#9e140e', headerText: '#ffd54a',
+    titlebar: '#b3160f', titleText: '#ffd54a',
+    text: '#f1e2c4', dim: '#c4a888', heading: '#ffcc33',
+    link: '#f5b83d', linkHover: '#ffe38a',
+    accent: '#b3160f', accentText: '#ffd54a',
+    border: '#5c1b14', scrollThumb: '#b3160f'
+  }),
+
   /* ---------------------------- light ---------------------------- */
+
+  /* Mid-grey rather than white panels, with steel-blue accents (forum
+     request: "a more light grey with blue-ish accents"). */
+  steel: tornThemeMake('Steel', 'light', {
+    bg: '#c9ced6', bg2: '#bcc3cc', surface: '#dde1e7', surfaceAlt: '#d0d5dc',
+    titlebar: '#b3bbc6',
+    text: '#243040', dim: '#4a5667', heading: '#121a26',
+    link: '#1a54a8', accent: '#2b64c4', border: '#a6afbb',
+    shadow: 'rgba(18,26,38,.18)'
+  }),
 
   slate: tornThemeMake('Slate', 'light', {
     bg: '#eef1f5', bg2: '#e2e7ee', surface: '#ffffff', surfaceAlt: '#f2f5f9',
@@ -254,8 +336,8 @@ var TORN_THEMES = {
 var TORN_THEME_ORDER = [
   'midnight', 'obsidian', 'nord', 'dracula', 'tokyo-night', 'catppuccin-mocha',
   'rose-pine', 'gruvbox', 'monokai', 'solarized-dark', 'synthwave', 'cyberpunk',
-  'matrix', 'forest', 'ocean', 'crimson', 'coffee', 'plum',
-  'slate', 'paper', 'catppuccin-latte', 'solarized-light', 'mint'
+  'matrix', 'forest', 'ocean', 'crimson', 'coffee', 'plum', 'soviet',
+  'steel', 'slate', 'paper', 'catppuccin-latte', 'solarized-light', 'mint'
 ];
 
 /* CSS text declaring a theme's --thm-* tokens.
@@ -280,6 +362,9 @@ if (typeof module !== 'undefined' && module.exports) {
     TORN_THEMES: TORN_THEMES,
     TORN_THEME_ORDER: TORN_THEME_ORDER,
     TORN_THEME_TOKENS: TORN_THEME_TOKENS,
-    tornThemeCss: tornThemeCss
+    tornThemeCss: tornThemeCss,
+    tornThemeContrast: tornThemeContrast,
+    tornThemeHexRgb: tornThemeHexRgb,
+    tornThemeEnsure: tornThemeEnsure
   };
 }
