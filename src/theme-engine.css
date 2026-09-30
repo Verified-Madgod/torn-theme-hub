@@ -816,7 +816,7 @@ html[data-thm]:not(#thm1):not(#thm2)[data-thm-chat="on"] #chatRoot button[class*
   fill: var(--thm-text-dim) !important;
 }
 
-/* TornTools' chat search box (TornTools is otherwise left alone) */
+/* TornTools' chat search box */
 html[data-thm]:not(#thm1):not(#thm2)[data-thm-chat="on"] .tt-chat-filter {
   background: var(--thm-surface-alt) !important;
   color: var(--thm-text-dim) !important;
@@ -857,10 +857,45 @@ html[data-thm]:not(#thm1):not(#thm2) [class*="goToTopBtn___"] {
   background-color: var(--thm-accent) !important;
 }
 
-/* TornTools panels are left with their own palette on purpose - it has its
-   own theming system on --tt-*. Only its pieces that sit inside Torn's own
-   sidebar are nudged into line, because TornTools colours them for Torn's
-   default look and they vanish on dark themes. */
+/* ---- TornTools ----
+   TornTools draws most of its panels with Torn's own variables
+   (--default-bg-panel-color ...), which torn-vars.css already remaps. The rest
+   is its own --tt-* set: the green-striped container title bar, its popups,
+   and fixed greens / reds / oranges picked for Torn's default look. Those are
+   pointed at the theme here so its text stays readable.
+
+   TornTools writes --tt-theme-* inline on <html> and the rest on body /
+   body.dark-mode, so both are declared on both, with !important (which beats
+   an inline declaration without it). Anything TornTools hardcodes past this
+   is caught by contrast-guard.js. */
+html[data-thm]:not(#thm1):not(#thm2),
+html[data-thm]:not(#thm1):not(#thm2) body,
+html[data-thm]:not(#thm1):not(#thm2) body.dark-mode {
+  --tt-theme-background: var(--thm-titlebar) !important;
+  --tt-theme-color: var(--thm-titlebar-text) !important;
+  --tt-background-green: var(--thm-titlebar) !important;
+  --tt-background-torn-gray: var(--thm-titlebar) !important;
+  --tt-background-alternative: var(--thm-surface-alt) !important;
+  --tt-background-popup: var(--thm-surface) !important;
+  --tt-shadow-popup: 0 0 10px var(--thm-shadow) !important;
+  --tt-color-green: var(--thm-positive) !important;
+  --tt-color-green--20: color-mix(in srgb, var(--thm-positive) 20%, transparent) !important;
+  --tt-color-green--30: color-mix(in srgb, var(--thm-positive) 30%, transparent) !important;
+  --tt-color-green--40: color-mix(in srgb, var(--thm-positive) 40%, transparent) !important;
+  --tt-color-red: var(--thm-negative) !important;
+  --tt-color-orange: var(--thm-warning) !important;
+  --tt-color-blue: var(--thm-link) !important;
+  --tt-color-item-text: var(--thm-positive) !important;
+  --tt-color-item-quantity: var(--thm-text) !important;
+}
+/* the title strip's heavy drop shadow smears light-on-light lettering */
+html[data-thm]:not(#thm1):not(#thm2) .tt-container .title {
+  text-shadow: none !important;
+}
+
+/* Its pieces inside Torn's own sidebar are nudged into line too, because
+   TornTools colours them for Torn's default look and they vanish on dark
+   themes. */
 html[data-thm]:not(#thm1):not(#thm2) #sidebarNotes textarea.notes {
   background: var(--thm-surface-alt) !important;
   color: var(--thm-text) !important;

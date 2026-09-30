@@ -24,7 +24,8 @@
     hideBackdrop: true,  // Torn's decorative page backdrop fights custom palettes
     themeChat: true,
     dimImages: 0,        // 0-40, percentage of desaturation applied to page images
-    themeStatus: false   // false = keep Torn's jail/hospital/travel tints (they tell you your state)
+    themeStatus: false,  // false = keep Torn's jail/hospital/travel tints (they tell you your state)
+    fixContrast: true    // contrast-guard.js: re-colour text that no longer reads on its themed background
   };
 
   function getState() {
@@ -98,6 +99,16 @@
     return !!(document.body && document.body.classList.contains('mediawiki'));
   }
 
+  /* The contrast guard re-checks the page only when what it judges against
+     changes (theme, on/off) - not on every slider tick. */
+  var guardKey = null;
+  function syncGuard(key) {
+    if (key === guardKey) return;
+    guardKey = key;
+    if (key) TornContrastGuard.restart();
+    else TornContrastGuard.stop();
+  }
+
   function apply(state) {
     var root = document.documentElement;
     if (!root) return;
@@ -106,6 +117,7 @@
 
     if (!state.enabled || !theme || excludedDocument()) {
       current = null;
+      syncGuard(null);
       ATTRS.forEach(function (a) { root.removeAttribute(a); });
       var el = varsElement(false);
       if (el) el.remove();
@@ -128,6 +140,7 @@
       }
     };
     write();
+    syncGuard(state.fixContrast ? [state.theme, state.themeChat, state.themeStatus].join('|') : null);
   }
 
   /* Self-heal: if another script strips our attributes from <html> or removes

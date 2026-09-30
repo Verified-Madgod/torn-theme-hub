@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contrast guard check</title>
+<!--
+  Runs the real content.js (with a storage stub) against markup whose colours
+  the theme CSS does not know about:
+    1. Torn's CSS radios (faction "Give money / Add to balance" form)
+    2. a TornTools container and its fixed colours
+    3. text colours hardcoded by some other script
+  #report lists every visible text element still under 4.5:1 (3:1 if large).
+  Serve the project root and open /test/guard-check.html?theme=<id>
+-->
+<link rel="stylesheet" href="../src/torn-vars.css">
+<link rel="stylesheet" href="../src/torn-rules.css">
+<link rel="stylesheet" href="../src/theme-engine.css">
+<style>
+  /* Torn's page defaults (dark mode) */
+  body { margin: 0; font: 12px Arial, sans-serif; background: #191919; color: #ddd; }
+  .cont-gray { background: #333; color: #ddd; padding: 10px; width: 300px; margin: 10px; border-radius: 5px; }
+  .content-title h4 { margin: 10px; }
+
+  /* structure of Torn's input.radio-css + label.marker-css (colours are Torn's dark-bg ones) */
+  .radio-css { position: absolute; opacity: 0; left: -5000px; }
+  .radio-css + .marker-css { position: relative; padding: 0 0 0 18px; cursor: pointer; margin-right: 14px; color: #ddd; }
+  .radio-css + .marker-css:before { content: ''; position: absolute; top: 0; left: 0; width: 13px; height: 13px;
+    border-radius: 50%; border: 2px solid #ddd; box-sizing: border-box; }
+  .radio-css + .marker-css:after { content: ''; position: absolute; top: 4px; left: 4px; width: 5px; height: 5px;
+    border-radius: 50%; opacity: 0; background-color: #ddd; }
+  .radio-css:checked + .marker-css:after { opacity: 1; }
+
+  /* TornTools (its globalVariables.css + containers.css, abridged) */
+  :root {
+    --tt-color-light-green: #acea00;
+    --tt-background-green: repeating-linear-gradient(90deg, #627e0d, #627e0d 2px, #6e8820 0, #6e8820 4px);
+  }
+  body.dark-mode { --tt-color-item-text: #99cc00; --tt-background-popup: #444; }
+  .tt-container { width: 320px; margin: 10px; }
+  .tt-container .title { height: 30px; display: flex; align-items: center; padding-left: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,.65); color: var(--tt-theme-color); background: var(--tt-theme-background); }
+  .tt-container main { background: var(--tt-background-popup); padding: 8px; }
+  .tt-stat { color: var(--tt-color-light-green); }
+  .tt-chip { background-color: var(--tt-color-light-green); color: black; padding: 0 4px; }
+  .tt-item { color: var(--tt-color-item-text); }
+
+  /* another script's hardcoded colours */
+  .other-a { color: #333; }
+  .other-b { color: #444; background: #2d2d2d; }
+  .other-red { color: #990000; }
+
+  #switcher { position: fixed; right: 10px; top: 10px; background: #fff; color: #000; padding: 6px; font: 12px sans-serif; }
+  #report { white-space: pre-wrap; margin: 10px; font: 11px monospace; }
+</style>
+</head>
+<body class="d dark-mode">
+
+<div class="content-title"><h4>Give to user</h4></div>
+<div class="cont-gray" id="give">
+  <div>Give money or change balance</div>
+  <p>
+    <input id="give-money" class="radio-css dark-bg" type="radio" name="mode" value="giveMoney">
+    <label for="give-money" class="marker-css">Give money</label>
+    <input id="add-money-to-balance" class="radio-css dark-bg" type="radio" name="mode" value="addToBalance" checked>
+    <label for="add-money-to-balance" class="marker-css">Add to balance</label>
+  </p>
+</div>
+
+<div class="tt-container tt-theme-background" id="tt">
+  <div class="title">TornTools - Stats Estimate</div>
+  <main>
+    <div>Estimated stats: <span class="tt-stat">1.2b - 3.4b</span></div>
+    <div>Highlighted: <span class="tt-chip">OC ready</span></div>
+    <div class="tt-item">Xanax x12</div>
+  </main>
+</div>
+
+<div class="cont-gray" id="other">
+  <div class="other-a">Hardcoded #333 text from another script</div>
+  <div class="other-b">Hardcoded #444 on #2d2d2d</div>
+  <div class="other-red">Dark red warning text</div>
+</div>
+
+<div id="switcher">
+  <select id="themeSelect"></select>
+  <label><input type="checkbox" id="guard" checked> guard</label>
+</div>
+<div id="report"></div>
+
+<script>
+  /* storage stub: content.js reads and watches browser.storage.local */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var store = { tornThemeHub: { enabled: true, theme: q.get('theme') || 'midnight', fixContrast: q.get('guard') !== '0' } };
+    var listeners = [];
+    window.chrome = {
+      runtime: { getManifest: function () { return { version: 'test' }; }, onMessage: { addListener: function () {} } },
+      storage: {
+        local: {
+          get: function (k) { return Promise.resolve({ tornThemeHub: store.tornThemeHub }); },
+          set: function (o) {
+            var old = store.tornThemeHub; store.tornThemeHub = o.tornThemeHub;
+            listeners.forEach(function (fn) { fn({ tornThemeHub: { oldValue: old, newValue: o.tornThemeHub } }, 'local'); });
+          }
+        },
+        onChanged: { addListener: function (fn) { listeners.push(fn); } }
+      }
+    };
+    window.__store = store;
+  })();
+</script>
+<script src="../src/themes.js"></script>
+<script src="../src/contrast-guard.js"></script>
+<script src="../src/content.js"></script>
+<script>
+  var sel = document.getElementById('themeSelect'), guardBox = document.getElementById('guard');
+  TORN_THEME_ORDER.forEach(function (id) {
+    var o = document.createElement('option'); o.value = id; o.textContent = TORN_THEMES[id].name; sel.appendChild(o);
+  });
+  sel.value = __store.tornThemeHub.theme;
+  guardBox.checked = __store.tornThemeHub.fixContrast;
+  function set() {
+    chrome.storage.local.set({ tornThemeHub: Object.assign({}, __store.tornThemeHub, { theme: sel.value, fixContrast: guardBox.checked }) });
+    setTimeout(report, 2000);
+  }
+  sel.onchange = set; guardBox.onchange = set;
+
+  /* every visible text element under AA against its composited background */
+  function lowContrast(scope) {
+    var parse = function (s) { var m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null;
+      var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+    var over = function (t, u) { var a = t[3]; return [0, 1, 2].map(function (i) { return t[i] * a + u[i] * (1 - a); }).concat(1); };
+    var bgOf = function (el) {
+      var layers = [];
+      for (var e = el; e; e = e.parentElement) {
+        var cs = getComputedStyle(e), c = parse(cs.backgroundColor);
+        var g = cs.backgroundImage !== 'none' && cs.backgroundImage.match(/rgba?\([^)]+\)/g);
+        if (g) { var s = g.map(parse); c = [0, 1, 2, 3].map(function (i) { return s.reduce(function (a, x) { return a + x[i]; }, 0) / s.length; }); }
+        if (c && c[3] > 0) { layers.push(c); if (c[3] >= .99) break; }
+      }
+      return layers.reverse().reduce(function (u, t) { return over(t, u); }, [255, 255, 255, 1]);
+    };
+    var out = [];
+    scope.querySelectorAll('*').forEach(function (el) {
+      if (el.closest('#switcher, #report') || !el.getClientRects().length) return;
+      if (![].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) return;
+      var cs = getComputedStyle(el), fg = parse(cs.color), bg = bgOf(el), c = over(fg, bg);
+      var r = tornThemeContrast(c.map(Math.round), bg.map(Math.round));
+      var min = parseFloat(cs.fontSize) >= 24 ? 3 : 4.5;
+      if (r < min) out.push(el.textContent.trim().slice(0, 30) + '  ' + r.toFixed(2));
+    });
+    return out;
+  }
+  function report() {
+    var low = lowContrast(document.body);
+    document.getElementById('report').textContent = 'theme=' + sel.value + ' guard=' + guardBox.checked +
+      ' fixed=' + TornContrastGuard.fixedCount() + '\nbelow AA: ' + (low.length ? '\n  ' + low.join('\n  ') : 'none');
+  }
+  window.addEventListener('load', function () { setTimeout(report, 2000); });
+</script>
+</body>
+</html>

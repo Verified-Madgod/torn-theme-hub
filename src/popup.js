@@ -15,7 +15,8 @@
     hideBackdrop: true,
     themeChat: true,
     dimImages: 0,
-    themeStatus: false
+    themeStatus: false,
+    fixContrast: true
   };
 
   var state = Object.assign({}, DEFAULTS);
@@ -30,6 +31,7 @@
     hideBackdrop: document.getElementById('hideBackdrop'),
     themeChat:    document.getElementById('themeChat'),
     themeStatus:  document.getElementById('themeStatus'),
+    fixContrast:  document.getElementById('fixContrast'),
     dimImages:    document.getElementById('dimImages'),
     dimValue:     document.getElementById('dimValue'),
     inspect:      document.getElementById('inspect'),
@@ -130,6 +132,7 @@
     el.hideBackdrop.checked = !!state.hideBackdrop;
     el.themeChat.checked    = !!state.themeChat;
     el.themeStatus.checked  = !!state.themeStatus;
+    el.fixContrast.checked  = !!state.fixContrast;
     el.dimImages.value      = state.dimImages || 0;
     el.dimValue.textContent = (state.dimImages || 0) + '%';
   }
@@ -162,6 +165,11 @@
 
   el.themeStatus.addEventListener('change', function () {
     state.themeStatus = el.themeStatus.checked;
+    save();
+  });
+
+  el.fixContrast.addEventListener('change', function () {
+    state.fixContrast = el.fixContrast.checked;
     save();
   });
 

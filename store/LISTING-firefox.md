@@ -17,12 +17,12 @@ Theme Hub for Torn
 theme-hub-for-torn
 
 ## Summary  (≤ 250 chars — this is 129)
-23 colour themes for torn.com — Midnight, Nord, Dracula, Solarized, Paper and
+25 colour themes for torn.com — Midnight, Nord, Dracula, Solarized, Paper and
 more. Switch instantly from the toolbar, no reload.
 
 ## Description
 
-Give Torn a new look. Theme Hub for Torn re-colours torn.com with one of 23
+Give Torn a new look. Theme Hub for Torn re-colours torn.com with one of 25
 hand-tuned palettes and lets you switch between them from the toolbar, with no
 page reload.
 

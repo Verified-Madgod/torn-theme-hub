@@ -12,7 +12,7 @@ One-time $5 registration fee. Upload `dist/theme-hub-for-torn-<version>-chrome.z
 **Name** — Theme Hub for Torn  _(taken from the manifest)_
 
 **Summary** — taken from the manifest `description` (93 chars):
-> 23 colour themes for torn.com. Pick one from the toolbar and it applies instantly, no reload.
+> 25 colour themes for torn.com. Pick one from the toolbar and it applies instantly, no reload.
 
 **Description** — use the Firefox description in `LISTING-firefox.md` as-is.
 
