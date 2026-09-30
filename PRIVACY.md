@@ -1,6 +1,6 @@
 # Privacy Policy — Theme Hub for Torn
 
-_Last updated: 18 September 2026_
+_Last updated: 30 September 2026_
 
 **Theme Hub for Torn collects no data.** Nothing about you, your Torn account,
 or your browsing is gathered, stored remotely, sold, or shared with anyone.
@@ -18,6 +18,11 @@ extension never sends it anywhere. Removing the extension deletes it.
   variables and a few `data-thm` attributes on that page so the theme's CSS
   applies. It does not read, record, or transmit any game data, messages,
   or personal information shown on the page.
+- **Fix hard-to-read text** (on by default, can be switched off in the
+  popup): the extension checks the *colour* of text on the Torn page you are
+  viewing against the colour behind it, and adjusts the shade of any text that
+  would be hard to read. It reads colours only, never the words themselves, and
+  keeps nothing: the adjustments are undone when you turn the theme off.
 - **Inspect page palette** (optional button in the popup): when you click it,
   the extension lists the CSS colour variables in stylesheets that the current
   Torn page has *already loaded*, and copies that list to your clipboard. It

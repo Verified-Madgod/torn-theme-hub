@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Render store screenshots from store/shots/*.html at exact store sizes.
-# Needs: Chrome, Python+Pillow, and the project served on localhost:8778
+# Needs: Chrome, Python+Pillow, and the project served on localhost:$PORT (default 8778)
 #   (python -m http.server 8778 --directory <project root>)
 # Headless Chrome counts window chrome in --window-size, so each page is
 # rendered 200px taller and then cropped to the exact size, then flattened to
@@ -14,7 +14,7 @@ mkdir -p store/screenshots
 render() {  # page width height outfile
   "$CH" --headless=new --disable-gpu --hide-scrollbars --user-data-dir="$PROF" \
     --window-size=$2,$(( $3 + 200 )) --virtual-time-budget=6000 \
-    --screenshot="$OUT/$4" "http://localhost:8778/store/shots/$1" >/dev/null 2>&1
+    --screenshot="$OUT/$4" "http://localhost:${PORT:-8778}/store/shots/$1" >/dev/null 2>&1
   python -c "from PIL import Image; p='store/screenshots/$4'; Image.open(p).crop((0,0,$2,$3)).convert('RGB').save(p); im=Image.open(p); print('$4', im.size, im.mode)"
 }
 render picker.html  1280 800 1-picker.png

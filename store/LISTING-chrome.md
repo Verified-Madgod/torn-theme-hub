@@ -45,16 +45,20 @@ money and other players' names cropped or blurred.
 
 | Permission | Justification |
 |---|---|
-| `storage` | Saves the user's selected theme and display options (e.g. hide backdrop, theme chat) locally so they persist between visits. |
+| `storage` | Saves the user's selected theme and display options (e.g. hide backdrop, theme chat, fix hard-to-read text) locally so they persist between visits. |
 | Host permission `*://*.torn.com/*` | Required to apply the theme's CSS stylesheets to torn.com pages. The extension runs only on torn.com and only changes colours on the page being viewed. |
 
 **Are you using remote code?** → **No, I am not using remote code.**
-(All JS and CSS ship inside the package; nothing is fetched or evaluated at runtime.)
+(All JS and CSS ship inside the package; nothing is fetched or evaluated at
+runtime. The header logos are images embedded as data: URIs in `src/logos.js`,
+not code.)
 
-**Data usage** — tick **none** of the data-type boxes (the extension collects
+**Data usage** — tick **none** of the data-type boxes. The extension collects
 none of: personally identifiable info, health, financial, authentication,
 personal communications, location, web history, user activity, website
-content).
+content. (The contrast guard reads the *colours* of text on the page being
+viewed to keep it readable; it never reads the text itself, and nothing is
+stored or transmitted, so it is not "website content" collection.)
 
 Then tick all three certifications:
 - I do not sell or transfer user data to third parties…
