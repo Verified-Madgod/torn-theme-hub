@@ -593,6 +593,40 @@ html[data-thm]:not(#thm1):not(#thm2) textarea:focus {
   border-color: var(--thm-accent) !important;
 }
 
+/* ---- Torn's CSS radios and checkboxes (input.radio-css + span.marker-css) ----
+   The input is hidden; the span draws the control: ::before is the 13px ring,
+   ::after the 5px dot, shown only when :checked. gen_torn_rules.py reads the
+   dot's background as a panel fill and gives it the panel colour, so it
+   vanished on every theme (forum report: faction "Give money / Add to
+   balance" showed no selection). The ring and dot are marks, not surfaces, so
+   they take text colours here. A third :not(#id) out-ranks every generated
+   state rule (hover, focus, .hover-wrapper, .dark-bg). */
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css) + .marker-css::before {
+  border-color: var(--thm-text-dim) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css) + .marker-css::after {
+  background-color: var(--thm-heading) !important;
+  box-shadow: none !important;
+}
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css):is(:hover, :focus-visible) + .marker-css::before,
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) .hover-wrapper:hover :is(.radio-css, .checkbox-css) + .marker-css::before {
+  border-color: var(--thm-text) !important;
+}
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css):checked + .marker-css::before {
+  border-color: var(--thm-heading) !important;
+}
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css)[disabled] + .marker-css::before {
+  border-color: var(--thm-border) !important;
+}
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css)[disabled] + .marker-css::after {
+  background-color: var(--thm-text-dim) !important;
+}
+html[data-thm]:not(#thm1):not(#thm2):not(#thm3) :is(.radio-css, .checkbox-css):not([disabled]) + .marker-css {
+  color: var(--thm-text) !important;
+}
+
 /* the BBCode / post editor */
 html[data-thm]:not(#thm1):not(#thm2) [class*="editorRoot___"],
 html[data-thm]:not(#thm1):not(#thm2) [class*="editorContent___"],
